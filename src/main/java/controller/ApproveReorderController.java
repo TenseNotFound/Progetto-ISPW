@@ -10,6 +10,7 @@ import enumeration.OrderState;
 import enumeration.RequestState;
 import exception.*;
 import view.*;
+import view.factory.BoundaryFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,7 @@ public class ApproveReorderController {
         this.supplier = new BoundarySupplierMock();
         this.supplierDAO = DAOFactory.getInstance().createSupplierDAO();
         this.orderDAO = DAOFactory.getInstance().createOrderDAO();
-        this.employee = new BoundaryWarehouseEmployeeMock();
+        this.employee = BoundaryFactory.getInstance().createBoundaryEmployee();
         this.payment = new BoundaryPaymentMethodMock();
     }
 
