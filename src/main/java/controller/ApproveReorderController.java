@@ -4,6 +4,7 @@ import bean.OrderBean;
 import bean.ReorderRequestBean;
 import bean.SupplierBean;
 import dao.*;
+import dao.factory.DAOFactory;
 import entity.*;
 import enumeration.OrderState;
 import enumeration.RequestState;
@@ -24,11 +25,11 @@ public class ApproveReorderController {
     private final BoundaryPaymentMethod payment;
 
     public ApproveReorderController(){
-        this.rq = new ReorderRequestDemoDAO();
+        this.rq = DAOFactory.getInstance().createReorderRequestDAO();
         this.login = new LoginController();
         this.supplier = new BoundarySupplierMock();
-        this.supplierDAO = new SupplierDemoDAO();
-        this.orderDAO = new OrderDemoDAO();
+        this.supplierDAO = DAOFactory.getInstance().createSupplierDAO();
+        this.orderDAO = DAOFactory.getInstance().createOrderDAO();
         this.employee = new BoundaryWarehouseEmployeeMock();
         this.payment = new BoundaryPaymentMethodMock();
     }
